@@ -1,0 +1,35 @@
+name: Runtime Tweak Manager Swift Package Tests
+
+on:
+  push:
+    branches:
+      - feature/runtime-tweak-manager
+  pull_request:
+    branches:
+      - feature/runtime-tweak-manager
+
+permissions:
+  contents: read
+
+jobs:
+  swift-package-tests:
+    name: Swift package tests (not an iOS device build)
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Report Swift version
+        run: swift --version
+
+      - name: Report Xcode version
+        run: xcodebuild -version
+
+      - name: Validate package manifest
+        working-directory: RuntimeTweakManager
+        run: swift package dump-package
+
+      - name: Run Swift package tests
+        working-directory: RuntimeTweakManager
+        run: swift test
