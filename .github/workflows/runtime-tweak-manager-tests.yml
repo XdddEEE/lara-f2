@@ -14,7 +14,7 @@ permissions:
 jobs:
   swift-package-tests:
     name: Swift package tests (not an iOS device build)
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     timeout-minutes: 20
     steps:
       - name: Check out repository
